@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formularz Torty</title>
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #ADD8E6;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      text-align: center;
+      padding: 1rem;
+      font-size: 2rem;
+      font-family: "Comic Sans MS", cursive, sans-serif;
+      color: #333;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+    nav button {
+      margin: 0 0.5rem;
+      padding: 0.5rem 1rem;
+      border: none;
+      background: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .tab {
+      display: none;
+      padding: 1rem;
+    }
+    .tab.active {
+      display: block;
+    }
+    form {
+      display: grid;
+      gap: 0.8rem;
+      max-width: 400px;
+      margin: auto;
+    }
+    input, select, textarea {
+      padding: 0.6rem;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      width: 100%;
+    }
+    button.submit {
+      background: #333;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      padding: 0.7rem;
+      cursor: pointer;
+    }
+    .logo {
+      display: block;
+      margin: 1rem auto;
+      width: 150px;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      background: white;
+    }
+    th, td {
+      border: 1px solid #999;
+      padding: 0.5rem;
+      text-align: left;
+    }
+    th:first-child, td:first-child {
+      width: 30px;
+      text-align: center;
+    }
+    .actions {
+      margin-top: 1rem;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .actions button {
+      padding: 0.6rem 1rem;
+      border-radius: 5px;
+      border: none;
+      cursor: pointer;
+      background: #333;
+      color: white;
+    }
+    .email-section {
+      margin-top: 1rem;
+    }
+    
+  
+    
+  </style>
+</head>
+<body>
+  <header>Formularz</header>
+  <nav>
+    <button onclick="openTab('formularz')">Formularz</button>
+    <button onclick="openTab('tabela')">Tabela</button>
+  </nav>
+
+  <!-- Formularz -->
+  <div id="formularz" class="tab active">
+    <form id="orderForm">
+  <input type="text" id="klient" placeholder="Imię i nazwisko" autocomplete="off" />
+      <select id="dzien">
+        <option value="">Dzień tygodnia</option>
+        <option>Poniedziałek</option>
+        <option>Wtorek</option>
+        <option>Środa</option>
+        <option>Czwartek</option>
+        <option>Piątek</option>
+        <option>Sobota</option>
+        <option>Niedziela</option>
+      </select>
+      <div style="display: flex; gap: 0.5rem;">
+        <input type="text" id="ilosc" placeholder="Ilość" style="flex:2;" autocomplete="off" />
+        <select id="iloscTyp" style="flex:1;">
+          <option value="OS">OS</option>
+          <option value="SZT">SZT</option>
+        </select>
+      </div>
+      <select id="smak">
+        <option value="">Wybierz smak lub wpisz</option>
+        <option>Malina-Mango</option>
+        <option>Malina-Limonka</option>
+      </select>
+      <input type="text" id="napis" placeholder="Napis na torcie" />
+      <textarea id="uwagi" placeholder="Uwagi"></textarea>
+      <input type="text" id="zaliczka" placeholder="Zaliczka" />
+      <input type="text" id="cena" placeholder="Cena" />
+      <button type="submit" class="submit">Wyślij</button>
+    </form>
+    <img src="logo.png" alt="Logo" class="logo" />
+  </div>
+
+  <!-- Tabela -->
+  <div id="tabela" class="tab">
+    <table id="ordersTable">
+      <thead>
+        <tr>
+          <th>Nr</th>
+          <th>Dane</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <div class="actions">
+      <button onclick="exportTable()">Eksportuj</button>
+      <button onclick="printTable()">Drukuj</button>
+      <button onclick="clearTable()">Usuń tabelę</button>
+    </div>
+    <div class="email-section">
+      <input type="email" id="emailAddress" placeholder="Podaj adres e-mail" />
+      <button onclick="sendEmail()">Wyślij mailem</button>
+    </div>
+  </div>
+
+  <script src="https://cdn.emailjs.com/sdk/3.2.0/email.min.js"></script>
+  <script src="script.js"></script>
+  <script>
+    // Enter = przejście do następnego pola
+    document.addEventListener('DOMContentLoaded', function() {
+      const form = document.getElementById('orderForm');
+      const inputs = Array.from(form.querySelectorAll('input, select, textarea'));
+      inputs.forEach((el, idx) => {
+        el.addEventListener('keydown', function(e) {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            let next = inputs[idx + 1];
+            if (next) next.focus();
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
